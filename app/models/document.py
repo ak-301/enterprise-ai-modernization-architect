@@ -12,6 +12,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database.base import Base
 from app.models.mixins import TimestampMixin, UUIDPrimaryKeyMixin
 
+# Default embedding width for stub / configured providers (see Settings).
+EMBEDDING_DIMENSIONS = 384
+
 if TYPE_CHECKING:
     from app.models.project import Project
 
@@ -41,7 +44,12 @@ class Document(Base, UUIDPrimaryKeyMixin, TimestampMixin):
 
 
 class DocumentChunk(Base, UUIDPrimaryKeyMixin, TimestampMixin):
-    """Citeable chunk used by RAG (embeddings added in Stage 6)."""
+    """Citeable chunk used by RAG.
+
+    Embeddings are stored as JSONB float arrays so Stage 6 works on any Postgres.
+    The Compose stack still uses ``pgvector/pgvector:pg16`` so a later migration
+    can add a native ``vector`` column/index without changing the app contract.
+    """
 
     __tablename__ = "document_chunks"
     __table_args__ = (
@@ -59,7 +67,7 @@ class DocumentChunk(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     token_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
-    # Embedding vector column is intentionally deferred to Stage 6 (pgvector).
+    embedding: Mapped[list[float] | None] = mapped_column(JSONB, nullable=True)
     metadata_json: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
 
     document: Mapped[Document] = relationship(back_populates="chunks")

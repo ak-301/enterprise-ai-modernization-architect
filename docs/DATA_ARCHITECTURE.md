@@ -1,6 +1,6 @@
 # Data Architecture — Enterprise AI Modernization Architect
 
-**Status:** Stage 1 connectivity **IMPLEMENTED**. Stage 2 enterprise schema **IMPLEMENTED**. Stage 3 synthetic Acme datasets **IMPLEMENTED** (**SIMULATED**). Stage 4 ingestion pipeline **IMPLEMENTED** (quality report + Postgres load).
+**Status:** Stage 1 connectivity **IMPLEMENTED**. Stage 2 enterprise schema **IMPLEMENTED**. Stage 3 synthetic Acme datasets **IMPLEMENTED** (**SIMULATED**). Stage 4 ingestion pipeline **IMPLEMENTED**. Stage 5 graph **IMPLEMENTED**. Stage 6 RAG embeddings/retrieve **IMPLEMENTED**.
 
 ---
 
@@ -15,7 +15,7 @@ The project's map is:
 1. Raw files (**Stage 3 authored** — Acme under `data/raw/acme`)
 2. Validated structured rows (**Stage 4 loads** into Stage 2 schema)
 3. Graph of dependencies (**Stage 5 IMPLEMENTED**)
-4. Documents with citeable chunks (`data/documents/acme` ready for Stage 6)
+4. Documents with citeable chunks (**Stage 6 IMPLEMENTED** — evidence IDs + embeddings)
 
 Only then does AI reason.
 
@@ -69,7 +69,7 @@ Load helpers: `app/synthetic/acme.py` (no pipeline yet).
 | `infrastructure_resources` | Queues, caches, hosts, etc. |
 | `technologies` | Technology catalog |
 | `dependencies` | Directed edges (type + external_id endpoints) |
-| `documents` / `document_chunks` | Knowledge base (embeddings later) |
+| `documents` / `document_chunks` | Knowledge base + embeddings (**Stage 6**) |
 | `evidence` | Citeable evidence registry |
 | `risks` | Risk records |
 | `migration_recommendations` / `approvals` | Recommendations + HITL |
@@ -87,7 +87,7 @@ Alembic revision: `d5df7dcba761_initial_enterprise_schema`.
 |------|----------|----------------|
 | Structured | application_id, criticality, size_gb | Relational tables **IMPLEMENTED** |
 | Semi-structured | JSON/YAML inventories | Parsed into tables (Stage 4) |
-| Unstructured | runbooks, policies | Document + chunk tables **IMPLEMENTED**; embeddings Stage 6 |
+| Unstructured | runbooks, policies | Document + chunk + embeddings **IMPLEMENTED** (Stage 6) |
 
 ---
 

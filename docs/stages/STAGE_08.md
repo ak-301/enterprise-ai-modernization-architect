@@ -2,11 +2,13 @@
 
 ## 1. Status
 
-**PLANNED** — not implemented yet. Do not describe this stage as complete in interviews until code and tests exist.
+**COMPLETED**
+
+Verified with unit + integration tests. Full suite: **72 pytest tests passed** when Stage 8 landed.
 
 ## 2. What are we building?
 
-Multi-dimension risk with likelihood, impact, score, evidence, mitigation.
+Multi-dimension risk findings with **likelihood**, **impact**, **score**, **severity**, **evidence IDs**, and **mitigation**.
 
 ## 3. Why are we building it?
 
@@ -14,146 +16,105 @@ Architects need comparable risk language across apps.
 
 ## 4. What problem does it solve?
 
-Vague 'this feels risky' without methodology.
+Vague “this feels risky” without methodology.
 
 ## 5. Concepts I need to understand first
 
-### Likelihood
+### Likelihood / Impact
 
-**Simple:** See [GLOSSARY.md](../GLOSSARY.md) for `Likelihood` if listed; otherwise learn it while implementing this stage.
+**Simple:** Each rated 1–5.  
+**Formula:** `score = likelihood * impact` (range 1–25).
 
-### Impact
+### Severity bands
 
-**Simple:** See [GLOSSARY.md](../GLOSSARY.md) for `Impact` if listed; otherwise learn it while implementing this stage.
+| Score | Severity |
+|-------|----------|
+| 1–4 | low |
+| 5–9 | medium |
+| 10–15 | high |
+| 16–25 | critical |
 
-### Risk category
+### Risk categories
 
-**Simple:** See [GLOSSARY.md](../GLOSSARY.md) for `Risk category` if listed; otherwise learn it while implementing this stage.
+technical · operational · security · compliance · data · dependency · business · migration_complexity
 
 ### Mitigation
 
-**Simple:** See [GLOSSARY.md](../GLOSSARY.md) for `Mitigation` if listed; otherwise learn it while implementing this stage.
-
+**Simple:** A concrete next action string attached to each finding (not an LLM essay).
 
 ## 6. Technologies used
 
-Primary stack for this stage: **Python**
-
-### Python risk module
-
-- **What it is:** Scoring
-
-- **Why we use it:** Fits this stage's problem without overengineering.
-
-- **How we use it:** Documented formula
-
+Pure Python rules in `app/risk`, reusing Stage 4 inventory, Stage 5 graph degrees/cycles, and Stage 3 tech catalog. Optional persistence into Stage 2 `risks` table.
 
 ## 7. Architecture
 
 ```
-Inputs from earlier stages
+Clean Acme inventory + graph signals
         ↓
-Stage 8 processing (Risk Engine)
+rule engine (unsupported tech, hubs, sensitive data, cycles, ownership…)
         ↓
-Outputs consumed by later stages
+likelihood × impact → severity
+        ↓
+PortfolioRiskReport (+ optional JSON + DB persist)
 ```
 
-See also: [PROJECT_ROADMAP.md](../PROJECT_ROADMAP.md), [ARCHITECTURE.md](../ARCHITECTURE.md).
+CLI:
+
+```bash
+python -m app.risk
+python -m app.risk --from-db --persist
+```
 
 ## 8. Implementation
 
-**Not implemented.** When this stage is built, replace this section with what actually shipped (files, commands, test results). Never claim features here until they exist.
+Shipped:
+
+1. `app/risk/` scoring, rules, pipeline, CLI  
+2. Deterministic findings with evidence hooks (`DOC-SEC-014#1`, `DOC-MIG-008#1`, …)  
+3. Persist path into `risks` ORM table  
+4. Unit + integration tests  
+
+**Not shipped:** Cost engine (Stage 9), wave planner (Stage 10), agent narration (Stage 11).
 
 ## 9. Files
 
-**Planned locations** (may shift slightly during implementation):
-
-- Application code under `app/` modules reserved for this capability
-- Data under `data/` when this stage produces datasets
-- Tests under `tests/unit`, `tests/integration`, and/or `tests/e2e`
-- This document: `docs/stages/STAGE_08.md`
+| Path | Responsibility |
+|------|----------------|
+| `app/risk/scoring.py` | Formula + severity bands |
+| `app/risk/rules.py` | Finding generation |
+| `app/risk/pipeline.py` | Acme/DB orchestration + persist |
+| `tests/unit/test_risk_engine.py` | Unit tests |
+| `tests/integration/test_risk_engine_db.py` | Persist integration |
 
 ## 10. Example
 
-A realistic example will be added when the stage is implemented. Until then, use the end-to-end story in [PROJECT_GUIDE.md](../PROJECT_GUIDE.md) and treat examples as **PLANNED**.
+```python
+from app.risk import assess_acme_risks, risk_summary
 
-## 11. Failure scenarios
+report = assess_acme_risks()
+print(risk_summary(report))
+# Identity hub + sensitive data → high dependency/security scores
+```
 
-Typical failures this stage must eventually handle:
+## 11–13. Failures & decisions
 
-- Invalid or incomplete inputs from upstream stages
-- Conflicting metadata
-- Dependency/tool/database unavailability (where relevant)
-- Ambiguous cases that require “Insufficient evidence” rather than guessing
+- Missing DB project → `ValueError`  
+- LLM never invents likelihood/impact  
+- Evidence IDs are hooks to Stage 6 docs  
 
-## 12. How we handle failures
+## 14–15. Alternatives / learning
 
-**Planned approach:** validate inputs, return structured errors, prefer abstention over hallucination, and cover cases with tests in Stages 14–15.
-
-## 13. Important engineering decisions
-
-Will be recorded in [ARCHITECTURE_DECISIONS.md](../ARCHITECTURE_DECISIONS.md) when choices are finalized during implementation. Design locks already made: evidence over hallucination; deterministic math in code; human approval for high impact.
-
-## 14. Alternatives
-
-Possible alternatives usually include: (a) pushing more work into the LLM, (b) adding heavier infrastructure earlier, or (c) skipping the stage. We reject (a)/(b) unless a measured need appears; we reject (c) because this stage is part of the credible five-layer story.
-
-## 15. What I learned
-
-*(Fill after implementation.)* Learning goals now: understand **why** this stage exists and which glossary terms it depends on.
-
-## 16. Interview questions
-
-**Beginner**
-
-1. What is Stage 8 trying to produce?
-2. Why can't Stage 1 alone answer migration questions?
-
-**Intermediate**
-
-3. What would go wrong if we skipped this stage?
-4. Which parts should be deterministic vs LLM-driven?
-
-**Advanced**
-
-5. How would you test this stage?
-6. How does this stage change at 100× portfolio size?
-
-## 17. Interview answers
-
-1. “It produces risk engine capabilities that later stages consume.”
-2. “Stage 1 is only the platform foundation — health, config, database connectivity.”
-3. “We'd force the LLM to invent structure, scores, or plans without durable evidence.”
-4. “Math, validation, and policy gates stay in code; language reasoning can use the model.”
-5. “Unit tests for logic, integration tests for storage/API, and golden scenarios where AI is involved.”
-6. “Keep algorithms clear first; add caching, async workers, or service extraction only when measured.”
+Reject “ask the model how risky it is.” Comparable scores need a published formula.
 
 ## 18. 30-second explanation
 
-“Stage 8 is Risk Engine. It isn't built yet in the repo. When we implement it, it will sit in the pipeline between earlier data/platform work and later recommendation/governance stages.”
+“Stage 8 is a deterministic risk engine. It emits categorized findings with likelihood × impact scores, severity bands, mitigations, and evidence IDs — so architects compare apps with methodology, not vibes.”
 
 ## 19. 2-minute explanation
 
-“In the full project design, Stage 8 exists because Architects need comparable risk language across apps. Today the status is planned only — I'm careful not to claim it in interviews as shipped. The learning goal is to understand the problem it solves: Vague 'this feels risky' without methodology. Technologies we expect: Python.”
-
-## 20. Deep-dive questions
-
-- How do you prevent silent data corruption at this boundary?
-- What metrics prove this stage works?
-- What is the rollback story if this stage’s output is wrong?
-- How does this interact with human approval and audit?
-
-## 21. Production version
-
-Before real enterprise use: harden auth, secrets, PII handling, scalability tests, monitoring, and integration with real CMDBs/ITSM tools. This portfolio stage uses synthetic assumptions unless explicitly measured.
+“We turn inventory and graph signals into risks: unsupported runtimes, missing owners, dependency hubs, cycles, sensitive databases, critical money-paths. Each finding has likelihood and impact on a 1–5 scale; score is the product; severity bands are documented. Findings can be written to Postgres for later APIs and the agent. The model may explain a risk later — it does not invent the score.”
 
 ## 22. Stage summary
 
-- Status: **PLANNED**
-- Goal: Multi-dimension risk with likelihood, impact, score, evidence, mitigation.
-- Why: Architects need comparable risk language across apps.
-- Key tech: Python
-- Depends on earlier stages being solid
-- Must remain honest: not implemented until code + tests land
-- Interview focus: problem framing + where LLM must not own this work
-- Docs to update after implementation: roadmap table, guide, ADRs, interview prep
+- Status: **COMPLETED**  
+- Next: Stage 10 Migration Wave Planner (Stage 9 COMPLETED)

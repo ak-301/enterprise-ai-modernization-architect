@@ -110,7 +110,7 @@ Status tags in “How the project uses it”:
 
 **Simple meaning:** Storage that finds “similar meaning” text using numbers, not only exact keywords.  
 **Technical meaning:** Vector similarity search; pgvector is a Postgres extension for embeddings.  
-**How the project uses it:** **PLANNED** Stage 6; Docker image already pgvector-capable.  
+**How the project uses it:** Compose image is pgvector-capable; Stage 6 stores embeddings in Postgres (JSONB) with cosine retrieve — native vector index is a measured follow-up.  
 **Interview explanation:** “We store embeddings in Postgres with pgvector so RAG doesn’t need a second database early.”
 
 ---
@@ -119,7 +119,7 @@ Status tags in “How the project uses it”:
 
 **Simple meaning:** Turning text into a list of numbers that capture meaning.  
 **Technical meaning:** Dense vector representation from an embedding model.  
-**How the project uses it:** **PLANNED** for document chunks.  
+**How the project uses it:** **IMPLEMENTED** Stage 6 (stub by default; OpenAI-compatible optional).  
 **Interview explanation:** “Embeddings let us retrieve policy paragraphs that are semantically related to a question.”
 
 ---
@@ -128,7 +128,7 @@ Status tags in “How the project uses it”:
 
 **Simple meaning:** Search your documents first, then generate an answer using what you found.  
 **Technical meaning:** Retrieval-Augmented Generation.  
-**How the project uses it:** **PLANNED** Stage 6 with citeable evidence IDs.  
+**How the project uses it:** **IMPLEMENTED** Stage 6 with citeable evidence IDs (`DOC-…#n`).  
 **Interview explanation:** “RAG grounds recommendations in our docs so the model isn’t relying only on memory.”
 
 ---
@@ -137,7 +137,7 @@ Status tags in “How the project uses it”:
 
 **Simple meaning:** Splitting long documents into smaller pieces for search and citation.  
 **Technical meaning:** Segmentation with overlap/metadata strategies.  
-**How the project uses it:** **PLANNED** Stage 6.  
+**How the project uses it:** **IMPLEMENTED** Stage 6 paragraph chunks with `DOC-…#n` evidence IDs.  
 **Interview explanation:** “Chunks are the retrieval unit — each gets an evidence ID.”
 
 ---
@@ -146,7 +146,7 @@ Status tags in “How the project uses it”:
 
 **Simple meaning:** Finding the most relevant chunks for a question.  
 **Technical meaning:** Similarity search (and later hybrid search) returning top-k.  
-**How the project uses it:** **PLANNED**; evaluated in Stage 14.  
+**How the project uses it:** **IMPLEMENTED** Stage 6 cosine top-k; eval harness **PLANNED** Stage 14.  
 **Interview explanation:** “Retrieval quality matters as much as the generator — bad context yields bad advice.”
 
 ---
@@ -236,7 +236,7 @@ Status tags in “How the project uses it”:
 
 **Simple meaning:** A number summarizing how risky something is.  
 **Technical meaning:** Typically likelihood × impact (methodology documented).  
-**How the project uses it:** **PLANNED** Stage 8; transparent formula.  
+**How the project uses it:** **IMPLEMENTED** Stage 8 (`score = likelihood * impact`).  
 **Interview explanation:** “Risk is computed in code so architects can challenge the inputs, not a mysterious model score.”
 
 ---
@@ -371,7 +371,7 @@ Status tags in “How the project uses it”:
 
 **Simple meaning:** Classic migration strategies: Rehost, Replatform, Refactor, Repurchase, Retire, Retain (and sometimes Replace).  
 **Technical meaning:** Strategy taxonomy for modernization decisions.  
-**How the project uses it:** **PLANNED** Stage 7 classification.  
+**How the project uses it:** **IMPLEMENTED** Stage 7 (`app/analysis` strategy candidates).  
 **Interview explanation:** “We classify each app into an R-strategy with confidence, evidence, risks, and alternatives.”
 
 ---
@@ -400,3 +400,13 @@ Status tags in “How the project uses it”:
 **Technical meaning:** Authoritative datastore for entities and audit.  
 **How the project uses it:** PostgreSQL (design lock).  
 **Interview explanation:** “Prompts are ephemeral; the system of record is Postgres.”
+
+## Cost band (low / base / high)
+
+**Simple:** Three ASSUMED dollar figures for the same line item so uncertainty is visible.  
+**How the project uses it:** **IMPLEMENTED** Stage 9 (`app/cost`).
+
+## One-time vs run-rate
+
+**Simple:** One-time migration effort vs monthly operating cost after cutover.  
+**How the project uses it:** **IMPLEMENTED** Stage 9 (`one_time_*` and `monthly_*` on `cost_estimates`).

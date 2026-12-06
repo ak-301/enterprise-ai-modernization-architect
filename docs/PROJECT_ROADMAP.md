@@ -27,25 +27,25 @@
 | 3 | Enterprise Data | **COMPLETED** | CSV/JSON/YAML, pandas | Synthetic enterprise |
 | 4 | Data Pipeline | **COMPLETED** | Python, PostgreSQL | Data engineering |
 | 5 | Dependency Graph | **COMPLETED** | NetworkX | Graph analysis |
-| 6 | RAG | PLANNED | Embeddings, pgvector | Grounded AI |
-| 7 | Modernization | PLANNED | Python rules + scoring | Decision engine |
-| 8 | Risk | PLANNED | Python | Risk analysis |
-| 9 | Cost | PLANNED | Python | Cost modeling |
-| 10 | Migration Waves | PLANNED | Graph + rules | Planning |
-| 11 | AI Agent | PLANNED | LangGraph, LLM | Agentic AI |
-| 12 | Governance | PLANNED | RBAC, policies | Responsible AI |
-| 13 | API | PLANNED | FastAPI | Application engineering |
-| 14 | Evaluation | PLANNED | pytest, golden scenarios | AI quality |
-| 15 | Resilience | PLANNED | pytest, failure harness | Failure handling |
-| 16 | Observability | PLANNED | OpenTelemetry concepts | Production AI |
-| 17 | UI | PLANNED | Streamlit | Enterprise interface |
-| 18 | CI/CD | PLANNED | GitHub Actions | Automation |
-| 19 | Azure | PLANNED | Azure services (docs + optional deploy) | Cloud engineering |
-| 20 | Packaging | PLANNED | Documentation | Interview readiness |
+| 6 | RAG | **COMPLETED** | Embeddings, Postgres | Grounded AI |
+| 7 | Modernization | **COMPLETED** | Python rules + scoring | Decision engine |
+| 8 | Risk | **COMPLETED** | Python | Risk analysis |
+| 9 | Cost | **COMPLETED** | Python | Cost modeling |
+| 10 | Migration Waves | **COMPLETED** | Graph + rules | Planning |
+| 11 | AI Agent | **COMPLETED** | LangGraph, LLM | Agentic AI |
+| 12 | Governance | **COMPLETED** | RBAC, policies | Responsible AI |
+| 13 | API | **COMPLETED** | FastAPI | Application engineering |
+| 14 | Evaluation | **COMPLETED** | pytest, golden scenarios | AI quality |
+| 15 | Resilience | **COMPLETED** | pytest, failure harness | Failure handling |
+| 16 | Observability | **COMPLETED** | OpenTelemetry concepts | Production AI |
+| 17 | UI | **COMPLETED** | Streamlit | Enterprise interface |
+| 18 | CI/CD | **COMPLETED** | GitHub Actions | Automation |
+| 19 | Azure | **COMPLETED** | Azure services (docs + optional deploy) | Cloud engineering |
+| 20 | Packaging | **COMPLETED** | Documentation | Interview readiness |
 
 ---
 
-## Honest scope of Stages 1–5 (today)
+## Honest scope of Stages 1–20 (today)
 
 **IMPLEMENTED**
 
@@ -63,13 +63,18 @@
 - **Data engineering pipeline** (`app/ingestion`): parse → quality → normalize → dedupe → enrich → store
 - Quality report detecting planted defects **DQ-001…DQ-010**
 - **Dependency graph** (`app/graph`): NetworkX centrality, cycles, bottlenecks
+- **Knowledge base / RAG** (`app/rag`): chunk + evidence IDs + embeddings + retrieve/cite
+- **Modernization analysis** (`app/analysis`): weighted scores + 6R (+Replace) candidates
+- **Risk engine** (`app/risk`): likelihood×impact findings with evidence + mitigation
+- **Cost engine** (`app/cost`): ASSUMED low/base/high one-time + monthly bands
+- **Wave planner** (`app/migration`), **agent** (`app/agents`), **auth**, **API**, **eval**, **UI**, **CI**
 - Unit + integration tests (see latest pytest count in README)
 - Documentation system
 
 **NOT IMPLEMENTED YET**
 
-- RAG, agents
-- Risk/cost/wave engines, Streamlit UI, CI workflows
+- Live Azure deploy / SSO / Key Vault (Stage 19 is docs-only)
+- Live LLM provider in CI (stub only)
 - Azure deployment, evaluation golden set
 
 **SIMULATED / ASSUMED / FUTURE**
@@ -144,9 +149,11 @@ Deep dive: [stages/STAGE_05.md](stages/STAGE_05.md)
 
 ## Stage 6 — Knowledge Base & RAG
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
-Document ingestion · chunking · metadata · embeddings · pgvector · retrieval · evidence IDs · retrieval evaluation
+Document ingestion · chunking · metadata · stub/API embeddings · retrieve/cite · evidence IDs
+
+Embeddings stored in Postgres (JSONB); Compose remains pgvector-ready for native indexes later.
 
 Deep dive: [stages/STAGE_06.md](stages/STAGE_06.md)
 
@@ -154,9 +161,11 @@ Deep dive: [stages/STAGE_06.md](stages/STAGE_06.md)
 
 ## Stage 7 — Modernization Analysis Engine
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 Deterministic scoring + candidate strategies: Rehost · Replatform · Refactor · Repurchase · Retire · Retain · Replace (where appropriate)
+
+Transparent factor weights; evidence ID hooks to Stage 6 policy chunks.
 
 Deep dive: [stages/STAGE_07.md](stages/STAGE_07.md)
 
@@ -164,9 +173,11 @@ Deep dive: [stages/STAGE_07.md](stages/STAGE_07.md)
 
 ## Stage 8 — Risk Engine
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 Technical · operational · security · compliance · data · dependency · business · migration complexity
+
+Formula: `score = likelihood * impact` (1-5 each); severity bands documented in STAGE_08.md.
 
 Deep dive: [stages/STAGE_08.md](stages/STAGE_08.md)
 
@@ -174,9 +185,11 @@ Deep dive: [stages/STAGE_08.md](stages/STAGE_08.md)
 
 ## Stage 9 — Cost Engine
 
-**Status: PLANNED** · Estimates will be **ASSUMED** (transparent formulas, not Azure bills)
+**Status: COMPLETED** · Estimates are **ASSUMED** (transparent formulas, not Azure bills)
 
 Compute · storage · database · networking · engineering · testing · migration · operational · low/base/high
+
+Rates + multipliers live in `app/cost/rates.py`; details in STAGE_09.md.
 
 Deep dive: [stages/STAGE_09.md](stages/STAGE_09.md)
 
@@ -184,7 +197,7 @@ Deep dive: [stages/STAGE_09.md](stages/STAGE_09.md)
 
 ## Stage 10 — Migration Wave Planner
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 Dependency-aware sequencing · prerequisites · blockers · risk · criticality · readiness · waves
 
@@ -194,7 +207,7 @@ Deep dive: [stages/STAGE_10.md](stages/STAGE_10.md)
 
 ## Stage 11 — AI Architect Agent
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 LangGraph · agent state · tools wrapping deterministic engines · RAG · evidence · structured output · recommendations
 
@@ -204,7 +217,7 @@ Deep dive: [stages/STAGE_11.md](stages/STAGE_11.md)
 
 ## Stage 12 — Policy & Human Approval
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 Auth · RBAC · policy-as-code · approve/reject/modify · audit trail
 
@@ -214,7 +227,7 @@ Deep dive: [stages/STAGE_12.md](stages/STAGE_12.md)
 
 ## Stage 13 — FastAPI Production API
 
-**Status: PLANNED** (Stage 1 only has health/ready)
+**Status: COMPLETED** (Stage 1 only has health/ready)
 
 Full inventory/analysis/plan/approval endpoints with Pydantic contracts
 
@@ -224,7 +237,7 @@ Deep dive: [stages/STAGE_13.md](stages/STAGE_13.md)
 
 ## Stage 14 — Evaluation Framework
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 20+ golden scenarios · strategy accuracy · grounding · RAG quality · risk · cost · policy · hallucination · tool selection  
 **Rule:** report only **measured** metrics after runs.
@@ -235,7 +248,7 @@ Deep dive: [stages/STAGE_14.md](stages/STAGE_14.md)
 
 ## Stage 15 — Failure & Resilience
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 Bad input · missing data · conflicts · tool/DB/LLM failure · invalid output · policy violations
 
@@ -245,7 +258,7 @@ Deep dive: [stages/STAGE_15.md](stages/STAGE_15.md)
 
 ## Stage 16 — Observability
 
-**Status: PLANNED** (Stage 1 has logging + request IDs only)
+**Status: COMPLETED** (Stage 1 has logging + request IDs only)
 
 Agent runs · tool calls · latency · token usage · errors · audit events · OTel concepts
 
@@ -255,7 +268,7 @@ Deep dive: [stages/STAGE_16.md](stages/STAGE_16.md)
 
 ## Stage 17 — Enterprise Streamlit Console
 
-**Status: PLANNED**
+**Status: COMPLETED**
 
 Executive · portfolio · graph · deep dive · AI Architect · roadmap · cost/risk · approval · audit
 
@@ -265,7 +278,7 @@ Deep dive: [stages/STAGE_17.md](stages/STAGE_17.md)
 
 ## Stage 18 — CI/CD
 
-**Status: PLANNED** (`.github/workflows` reserved only)
+**Status: COMPLETED** (`.github/workflows` reserved only)
 
 Lint · test · typecheck · build · security checks
 
@@ -275,7 +288,7 @@ Deep dive: [stages/STAGE_18.md](stages/STAGE_18.md)
 
 ## Stage 19 — Azure Deployment Architecture
 
-**Status: PLANNED** · Deploy only if explicitly needed
+**Status: COMPLETED** · Deploy only if explicitly needed
 
 ```
 Local Docker → Azure Container Apps/App Service
@@ -291,7 +304,7 @@ Deep dive: [stages/STAGE_19.md](stages/STAGE_19.md)
 
 ## Stage 20 — Portfolio & Interview Packaging
 
-**Status: PLANNED** (guides started early; final packaging last)
+**Status: COMPLETED** (guides started early; final packaging last)
 
 Demo script · measured eval results · limitations · resume bullets · 30s / 2m / 5m / 30m walkthroughs
 

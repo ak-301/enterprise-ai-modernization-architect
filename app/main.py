@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api.routes import health
+from app.api.routes import audit, health, projects, recommendations
 from app.config.settings import get_settings
 from app.observability.logging import configure_logging, get_logger
 from app.observability.middleware import RequestContextMiddleware
@@ -50,6 +50,8 @@ def create_app() -> FastAPI:
     application.add_middleware(RequestContextMiddleware)
     application.include_router(health.router)
     application.include_router(health.router, prefix=settings.api_prefix)
+    for router in (projects.router, recommendations.router, audit.router):
+        application.include_router(router, prefix=settings.api_prefix)
 
     return application
 

@@ -161,21 +161,21 @@ You would never let a chatbot invent underground pipes. Same idea here.
 - **HOW:** Build graph in NetworkX from Stage 4 clean inventory; compute degree, betweenness, cycles, bottlenecks.
 - **TECH:** NetworkX. CLI: `python -m app.graph` (+ later visualization in Streamlit).
 
-## 4) Knowledge base / RAG — PLANNED (Stage 6)
+## 4) Knowledge base / RAG — **IMPLEMENTED** (Stage 6)
 
 - **WHAT:** Search enterprise documents by meaning, then cite chunk IDs.
 - **WHY:** Policies and runbooks are unstructured text; we need grounded retrieval.
-- **HOW:** Chunk docs → embeddings → store in pgvector → retrieve → attach evidence IDs.
-- **TECH:** Embeddings API (OpenAI-compatible / Azure OpenAI later), PostgreSQL + pgvector.
+- **HOW:** Chunk docs → embed (stub or OpenAI-compatible) → store in Postgres → retrieve → cite evidence IDs (or Insufficient evidence).
+- **TECH:** `app/rag`, Alembic embedding column; Compose remains pgvector-ready for native indexes later.
 
 **Embedding (simple):** turn text into a list of numbers that capture meaning so “similar” text is nearby in vector space.
 
-## 5) Modernization / risk / cost / waves — PLANNED (Stages 7–10)
+## 5) Modernization / risk / cost / waves — Stages 7–10 **IMPLEMENTED**
 
 - **WHAT:** Calculators and planners with transparent formulas.
 - **WHY:** Arithmetic and ranking should be deterministic and auditable.
-- **HOW:** Weighted scores, likelihood×impact risk, low/base/high cost bands, wave rules.
-- **TECH:** Pure Python modules under `app/analysis`, `app/risk`, `app/cost`, `app/migration`.
+- **HOW (today):** Stages 7–10 modernization, risk, ASSUMED cost, and waves (`app/analysis`, `app/risk`, `app/cost`, `app/migration`).
+- **TECH:** Pure Python modules under `app/analysis` (**done**), `app/risk`, `app/cost`, `app/migration`.
 
 ## 6) AI Architect agent — PLANNED (Stage 11)
 
@@ -200,7 +200,7 @@ You would never let a chatbot invent underground pipes. Same idea here.
 
 ---
 
-# What Stages 1–5 already give you (IMPLEMENTED)
+# What Stages 1–20 already give you (IMPLEMENTED)
 
 You can already:
 
@@ -214,11 +214,17 @@ You can already:
 8. Run the **ingestion pipeline** (`python -m app.ingestion`) to quality-check, normalize, and store clean inventory.
 9. Produce a quality report that detects planted defects DQ-001…DQ-010.
 10. Build a **NetworkX dependency graph** (`python -m app.graph`) with hubs, cycles, and bottlenecks.
-11. Run tests that lock foundation through graph analysis.
+11. **Ingest and query** architecture/policy docs with citeable evidence IDs (`python -m app.rag`).
+12. **Score applications** and propose 6R (+Replace) candidates (`python -m app.analysis`).
+13. **Assess risks** with likelihood×impact (`python -m app.risk`).
+14. **Estimate costs** with ASSUMED low/base/high bands (`python -m app.cost`).
+15. **Plan waves** (`python -m app.migration`).
+16. **Run the AI Architect** (`python -m app.agents --application-id APP-PAY-001`).
+17. **Call the API** (`/api/v1/...`) and optional Streamlit UI.
+18. **Run measured eval** (`python -m app.evaluation`).
+19. Run the full pytest suite (**146** tests).
 
-You **cannot** yet run RAG or migration recommendations. That is intentional.
-
-Details: [stages/STAGE_01.md](stages/STAGE_01.md) · … · [stages/STAGE_05.md](stages/STAGE_05.md)
+Details: [stages/STAGE_01.md](stages/STAGE_01.md) · … · [stages/STAGE_20.md](stages/STAGE_20.md) · [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
 
 ---
 
@@ -249,12 +255,12 @@ Same application settings keys; different environment values.
 
 1. Read this guide.
 2. Read [MASTER_DOCUMENTATION.md](MASTER_DOCUMENTATION.md) and [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md).
-3. Practice Stages 1–5 aloud (30s + 2m in each stage doc).
+3. Practice Stages 1–20 aloud (demo script) (30s + 2m in each stage doc).
 4. Keep [GLOSSARY.md](GLOSSARY.md) open while reading architecture docs.
 5. Rehearse the full story with [FINAL_INTERVIEW_GUIDE.md](FINAL_INTERVIEW_GUIDE.md) — mark sections as “planned” until built.
 
 ---
 
-# What Stage 6 will teach you next
+# What comes after this portfolio
 
-How to build a **knowledge base / RAG** layer: chunk Acme architecture docs, embed, store in pgvector, retrieve with citeable evidence IDs.
+Production hardening (**FUTURE**): real CMDB connectors, SSO, Key Vault, live Azure deploy, continuous eval in CI with non-stub models — none claimed as built here.

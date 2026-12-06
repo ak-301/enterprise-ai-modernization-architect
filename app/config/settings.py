@@ -53,6 +53,10 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = "gpt-4o-mini"
     embedding_model: str = "text-embedding-3-small"
+    embedding_dimensions: int = Field(default=384, ge=8, le=4096)
+
+    # Simulated auth (Stage 12). Empty key disables the optional X-API-Key check.
+    auth_api_key: str = ""
 
     # Observability
     otel_enabled: bool = False

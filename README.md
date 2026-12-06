@@ -29,12 +29,26 @@ These **technical identifiers intentionally remain** so Stage 1–2 infrastructu
 | 3 | Synthetic Enterprise Environment | **Complete** | **SIMULATED** data authored |
 | 4 | Data Engineering Pipeline | **Complete** | **IMPLEMENTED** |
 | 5 | Dependency Graph | **Complete** | **IMPLEMENTED** |
-| 6–20 | RAG → interview packaging | Not started | **PLANNED** |
+| 6 | Knowledge Base & RAG | **Complete** | **IMPLEMENTED** |
+| 7 | Modernization Analysis Engine | **Complete** | **IMPLEMENTED** |
+| 8 | Risk Engine | **Complete** | **IMPLEMENTED** |
+| 9 | Cost Engine | **Complete** | **IMPLEMENTED** |
+| 10 | Migration Wave Planner | **Complete** | **IMPLEMENTED** |
+| 11 | AI Architect Agent | **Complete** | **IMPLEMENTED** |
+| 12 | Policy & Human Approval | **Complete** | **IMPLEMENTED** |
+| 13 | Production API | **Complete** | **IMPLEMENTED** |
+| 14 | Evaluation Framework | **Complete** | **IMPLEMENTED** |
+| 15 | Failure & Resilience | **Complete** | **IMPLEMENTED** |
+| 16 | Observability | **Complete** | **IMPLEMENTED** |
+| 17 | Streamlit Console | **Complete** | **IMPLEMENTED** (optional `[ui]`) |
+| 18 | CI/CD | **Complete** | **IMPLEMENTED** |
+| 19 | Azure Architecture | **Complete** | **DOCUMENTED** (not deployed) |
+| 20 | Portfolio Packaging | **Complete** | **IMPLEMENTED** |
 
 | Category | Examples |
 |----------|----------|
-| **IMPLEMENTED** | FastAPI, Postgres schema, Alembic, logging, Docker, Acme data, ingestion, NetworkX graph, tests |
-| **PLANNED** | RAG, agents, Streamlit, CI, Azure deploy |
+| **IMPLEMENTED** | Full Stages 1–18 + packaging; FastAPI, engines, agent, UI, CI |
+| **DOCUMENTED** | Azure mapping (Stage 19) — not live-deployed |
 | **SIMULATED** | Acme Financial Services inventory, metrics, architecture docs |
 | **ASSUMED** | Cost model rates (Stage 9+) |
 
@@ -53,7 +67,7 @@ The LLM does **not** own truth. Structured data + deterministic engines do. The 
 
 ---
 
-## Stages 1–5 — What works today
+## Stages 1–20 — What works today
 
 - Repository layout (modular monolith)
 - Pydantic Settings (`AIMA_*` env vars)
@@ -65,9 +79,20 @@ The LLM does **not** own truth. Structured data + deterministic engines do. The 
 - **Ingestion pipeline** (`python -m app.ingestion`): parse → quality → normalize → dedupe → enrich → store
 - Quality report detects planted defects; clean inventory loads into Postgres
 - **Dependency graph** (`python -m app.graph`): NetworkX degree, betweenness, cycles, bottlenecks
-- Structured JSON logging + request/trace IDs
+- **Knowledge base / RAG** (`python -m app.rag`): chunk docs, embed, retrieve, cite evidence IDs
+- **Modernization analysis** (`python -m app.analysis`): weighted scores + 6R (+Replace) candidates
+- **Risk engine** (`python -m app.risk`): likelihood×impact findings, severity, evidence, mitigation
+- **Cost engine** (`python -m app.cost`): ASSUMED low/base/high one-time + monthly bands
+- **Wave planner** (`python -m app.migration`): dependency-aware waves 0–4
+- **AI Architect agent** (`python -m app.agents`): tools + stub synthesizer + citations
+- **Policy/HITL** (`app/auth`): SIMULATED roles + audit trail
+- **Production API** (`/api/v1/...`): inventory, engines, recommend, approve
+- **Evaluation** (`python -m app.evaluation`): measured golden scenarios (29/29)
+- **Streamlit console** (`ui/streamlit`, optional `[ui]` extra)
+- **CI** (`.github/workflows/ci.yml`)
+- Structured JSON logging + agent/tool telemetry
 - Abstraction hooks for storage and LLM (local vs Azure later)
-- Unit + integration tests (**51** passing)
+- Unit + integration + evaluation tests (**146** passing)
 
 ---
 
@@ -136,13 +161,61 @@ python -m app.graph
 python -m app.graph --from-db
 ```
 
-### 6. Tests
+### 6. Ingest & query knowledge base (Stage 6)
+
+```bash
+alembic upgrade head
+python -m app.rag ingest
+python -m app.rag query "Which systems can enter Wave 1?"
+```
+
+### 7. Modernization analysis (Stage 7)
+
+```bash
+python -m app.analysis
+python -m app.analysis --from-db
+```
+
+### 8. Risk analysis (Stage 8)
+
+```bash
+python -m app.risk
+python -m app.risk --from-db --persist
+```
+
+### 9. Cost estimates (Stage 9)
+
+```bash
+python -m app.cost
+python -m app.cost --from-db --persist
+```
+
+### 10. Waves / agent / eval (Stages 10–14)
+
+```bash
+python -m app.migration
+python -m app.agents --application-id APP-PAY-001
+python -m app.evaluation
+```
+
+### 11. API + optional UI (Stages 13 / 17)
+
+```bash
+uvicorn app.main:app --reload
+# optional: pip install -e ".[ui]" && streamlit run ui/streamlit/app.py
+```
+
+### 12. Tests
 
 ```bash
 pytest
 ```
 
-Full suite when Stage 5 landed: **51 tests passed**.---
+Full suite when Stages 10–20 landed: **146 tests passed**. Stage 14 measured eval: **29/29**.
+
+Demo path: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
+---
 
 ## Technology choices (why)
 
@@ -151,7 +224,7 @@ Full suite when Stage 5 landed: **51 tests passed**.---
 | Python 3.12+ | Language | AI/data ecosystem, typing maturity |
 | FastAPI | API | Typed contracts, OpenAPI, async-ready |
 | Pydantic v2 | Validation | Shared schemas for API + AI structured output |
-| SQLAlchemy + PostgreSQL | Persistence | Enterprise-grade relational model; pgvector later for RAG |
+| SQLAlchemy + PostgreSQL | Persistence | Enterprise inventory + RAG embeddings (JSONB; pgvector-ready image) |
 | Docker Compose | Local runtime | Reproducible without Azure spend |
 | structlog | Observability base | Machine-readable logs with correlation IDs |
 | NetworkX / LangGraph / Streamlit | Graph now; agent/UI later | Topology analysis; controlled agent; console |

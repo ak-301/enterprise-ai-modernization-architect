@@ -42,7 +42,7 @@ MASTER_DOCUMENTATION.md     ← you are here (complete story)
 
 Enterprise AI Modernization Architect is a portfolio-grade **enterprise AI engineering** project. It is designed as an internal-style platform that helps architects understand a legacy application portfolio and produce an **evidence-backed**, phased cloud modernization roadmap — with **human approval**.
 
-It is **not** a flashy chatbot and **not** a production migration executor. The intended design combines data engineering, dependency graphs, deterministic risk/cost/wave engines, RAG with citeable evidence, and one controlled AI agent. **Today Stages 1–5 are implemented** (foundation, schema, synthetic Acme portfolio, quality-gated ingestion, and NetworkX dependency graph analysis). RAG and AI analysis stages remain planned.
+It is **not** a flashy chatbot and **not** a production migration executor. The intended design combines data engineering, dependency graphs, deterministic risk/cost/wave engines, RAG with citeable evidence, and one controlled AI agent. **Today Stages 1–20 are implemented** at portfolio MVP depth (Azure Stage 19 documented, not deployed).
 
 ---
 
@@ -93,7 +93,7 @@ For interviews, this problem matters because it combines **data engineering + so
 9. Require human approval for high-impact decisions  
 10. Record audit trails and evaluate quality with golden scenarios  
 
-**What it does today (IMPLEMENTED):** run as a FastAPI service, load typed config, prove liveness/readiness against PostgreSQL, persist a typed enterprise schema, author/load a **synthetic** Acme portfolio (CSV/JSON/YAML + policy docs with intentional DQ defects), **ingest** that portfolio through a quality-gated pipeline into Postgres, **analyze** dependency topology with NetworkX (hubs, cycles, bottlenecks), emit correlated structured logs, and support local packaging via Docker Compose files.
+**What it does today (IMPLEMENTED):** run as a FastAPI service, load typed config, prove liveness/readiness against PostgreSQL, persist a typed enterprise schema, author/load a **synthetic** Acme portfolio (CSV/JSON/YAML + policy docs with intentional DQ defects), **ingest** that portfolio through a quality-gated pipeline into Postgres, **analyze** dependency topology with NetworkX (hubs, cycles, bottlenecks), **retrieve** citeable policy chunks via RAG, **score** modernization strategies, **assess** risks, and **estimate** ASSUMED costs deterministically, emit correlated structured logs, and support local packaging via Docker Compose files.
 
 ---
 
@@ -110,21 +110,22 @@ Structured Asset Inventory (PostgreSQL)       [schema Stage 2 + load Stage 4]
         ↓
 Dependency Graph (NetworkX)                   [IMPLEMENTED Stage 5]
         ↓
-Knowledge Base / RAG (chunks + pgvector)      [PLANNED Stage 6]
+Knowledge Base / RAG (chunks + embeddings)   [IMPLEMENTED Stage 6]
         ↓
-Analysis Engines (score / 6Rs)                [PLANNED Stage 7]
+Analysis Engines (score / 6Rs)                [IMPLEMENTED Stage 7]
         ↓
-Risk Engine + Cost Engine                     [PLANNED Stages 8–9]
+Risk Engine                                   [IMPLEMENTED Stage 8]
+Cost Engine                                   [IMPLEMENTED Stage 9]
         ↓
-Migration Wave Planner                        [PLANNED Stage 10]
+Migration Wave Planner                        [IMPLEMENTED Stage 10]
         ↓
-AI Architect Agent (LangGraph + tools)        [PLANNED Stage 11]
+AI Architect Agent (tools + stub synthesizer) [IMPLEMENTED Stage 11]
         ↓
-Policy + Human Approval + Audit               [PLANNED Stage 12]
+Policy + Human Approval + Audit               [IMPLEMENTED Stage 12]
         ↓
 Final Migration Roadmap
         ↓
-Evaluation / Observability / API / UI         [PLANNED 13–17]
+Evaluation / Observability / API / UI / CI    [IMPLEMENTED 13–18]
 ```
 
 **Stage 1 slice that actually runs:**
@@ -145,13 +146,13 @@ Imagine a fictional bank (“Acme Financial Services”) with many applications.
 
 **Step B — Build the map (PLANNED):** Applications, services, and databases become nodes. “Payment calls Identity” becomes an edge. Graph math finds central systems that are dangerous to move early.
 
-**Step C — Read the rulebooks (PLANNED):** Migration and security policies are chunked, turned into embeddings (lists of numbers that capture meaning), stored in Postgres via pgvector, and retrieved with IDs you can cite.
+**Step C — Read the rulebooks (IMPLEMENTED Stage 6):** Migration and security policies are chunked, embedded, stored in Postgres, and retrieved with evidence IDs you can cite (or Insufficient evidence).
 
-**Step D — Run the calculators (PLANNED):** Code — not ChatGPT — computes modernization scores, risk scores, cost ranges, and candidate waves.
+**Step D — Run the calculators:** Stages 7–10 modernization + risk + cost + waves are **IMPLEMENTED**.
 
-**Step E — Ask the AI Architect (PLANNED):** An agent calls tools to gather facts, then writes a structured recommendation with evidence. If evidence is missing, it should say so.
+**Step E — Ask the AI Architect (IMPLEMENTED):** An agent calls tools to gather facts, then writes a structured recommendation with evidence. If evidence is missing, it should say so.
 
-**Step F — Human gate (PLANNED):** An architect approves, rejects, or modifies. The system keeps an audit trail.
+**Step F — Human gate (IMPLEMENTED):** An architect approves, rejects, or modifies. The system keeps an audit trail.
 
 **Step G — Platform (IMPLEMENTED foundation):** All of this sits on FastAPI + Postgres + logging + Docker-shaped local runtime, so it is a real system, not a notebook demo.
 
@@ -191,7 +192,7 @@ Suppose Payment Processing depends on Identity and a SQL Server database, and Id
 | Pydantic v2 / Settings | Validation + config | Shared schemas; safe env config | **IMPLEMENTED** settings + health schemas |
 | SQLAlchemy | DB toolkit/ORM | Path to enterprise models | **IMPLEMENTED** engine/session; models **PLANNED** |
 | PostgreSQL | Relational DB | System of record | **IMPLEMENTED** connectivity |
-| pgvector (image) | Vector search in Postgres | Early RAG without 2nd DB | Compose image ready; RAG **PLANNED** |
+| Embeddings in Postgres | RAG vectors + retrieve/cite | Ground answers | **IMPLEMENTED** Stage 6 (JSONB; pgvector image ready) |
 | structlog | Structured logging | Correlated machine logs | **IMPLEMENTED** |
 | Docker / Compose | Containers | Reproducible local stack | **IMPLEMENTED** files |
 | pytest | Tests | Lock behavior | **IMPLEMENTED** Stage 1 tests |
@@ -218,7 +219,7 @@ FastAPI modular monolith. **IMPLEMENTED:** `/health`, `/ready` (+ `/api/v1/...`)
 
 ### Business logic — PLANNED packages
 
-Implemented: `ingestion` (Stage 4), `graph` (Stage 5). Reserved: `analysis`, `risk`, `cost`, `migration`, `agents`, `auth`, `evaluation`.
+Implemented: `ingestion`, `graph`, `rag`, `analysis`, `risk`, `cost`, `migration`, `agents`, `tools`, `auth`, `evaluation` (Stages 4–14). UI under `ui/streamlit`; CI under `.github/workflows`.
 
 ### Database — PARTIAL
 
@@ -306,7 +307,7 @@ Deeper detail: [stages/STAGE_05.md](stages/STAGE_05.md) · [GLOSSARY.md](GLOSSAR
 
 ## 13. Knowledge Base & RAG
 
-**Status:** PLANNED (Stage 6)
+**Status:** **IMPLEMENTED** (Stage 6)
 
 **RAG** = Retrieval-Augmented Generation: search your documents first, then generate an answer using those pieces.
 
@@ -331,7 +332,7 @@ Deeper detail: [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md) · [stages/STAGE_06.md](
 
 ## 14. Modernization Analysis
 
-**Status:** PLANNED (Stage 7)
+**Status:** **IMPLEMENTED** (Stage 7)
 
 Classic strategies (6 Rs) plus Replace when appropriate:
 
@@ -354,13 +355,13 @@ Deeper detail: [stages/STAGE_07.md](stages/STAGE_07.md)
 
 ## 15. Risk Engine
 
-**Status:** PLANNED (Stage 8)
+**Status:** **IMPLEMENTED** (Stage 8)
 
 Categories (design): technical, operational, security, compliance, data, dependency, business, migration complexity.
 
 Each risk ideally has: category, severity, likelihood, impact, score, evidence, mitigation.
 
-**Typical formula shape:** `risk_score = likelihood × impact` (exact methodology documented when implemented).
+**Formula:** `risk_score = likelihood * impact` (1-5 each). Severity bands + categories documented in [stages/STAGE_08.md](stages/STAGE_08.md).
 
 Deeper detail: [stages/STAGE_08.md](stages/STAGE_08.md)
 
@@ -368,9 +369,9 @@ Deeper detail: [stages/STAGE_08.md](stages/STAGE_08.md)
 
 ## 16. Cost Engine
 
-**Status:** PLANNED (Stage 9) · estimates will be **ASSUMED**
+**Status:** **IMPLEMENTED** (Stage 9) · estimates are **ASSUMED**
 
-Estimates cover compute, storage, database, networking, engineering, testing, migration, operational overhead — shown as **low / base / high** with visible assumptions.
+Estimates cover compute, storage, database, networking, engineering, testing, migration, operational overhead — shown as **low / base / high** with visible assumptions in `app/cost/rates.py`.
 
 **Why ranges:** we are not Azure Cost Management. Claiming exact bills would be dishonest. Interview strength = transparent model + humility.
 
@@ -380,7 +381,7 @@ Deeper detail: [stages/STAGE_09.md](stages/STAGE_09.md)
 
 ## 17. Migration Wave Planner
 
-**Status:** PLANNED (Stage 10)
+**Status:** **IMPLEMENTED** (Stage 10)
 
 Sequencing considers dependencies, criticality, complexity, strategy, risk, effort, readiness.
 
@@ -400,7 +401,7 @@ Deeper detail: [stages/STAGE_10.md](stages/STAGE_10.md)
 
 ## 18. AI Architect Agent
 
-**Status:** PLANNED (Stage 11)
+**Status:** **IMPLEMENTED** (Stage 11)
 
 | Piece | Simple meaning |
 |-------|----------------|
@@ -475,7 +476,7 @@ Record: who, when, original recommendation, final decision, reason, evidence.
 
 ## 22. Evaluation
 
-**Status:** PLANNED Stage 14. **No accuracy numbers exist yet.**
+**Status:** **IMPLEMENTED** Stage 14. Measured run: **29/29** golden scenarios passed (see `data/processed/acme/evaluation_report.json`).
 
 Planned golden set: **20+** synthetic scenarios.
 
@@ -629,21 +630,21 @@ Nothing to claim as green CI until workflows exist and run.
 | 3 | Synthetic enterprise | **COMPLETED** | Realistic fake portfolio + DQ issues | Credible demo/eval data | SIMULATED world |
 | 4 | Data pipeline | PLANNED | Validate/normalize/load + quality | Dirty data kills AI | Trusted inventory |
 | 5 | Dependency graph | **COMPLETED** | NetworkX analytics | Order is topology | Bottleneck insight |
-| 6 | RAG | PLANNED | Chunk/embed/retrieve/cite | Ground policy answers | Evidence retrieval |
-| 7 | Modernization engine | PLANNED | Scores + 6R candidates | Transparent strategy | Deterministic candidates |
-| 8 | Risk | PLANNED | Multi-dimension risk | Comparable risk language | Risk records |
-| 9 | Cost | PLANNED | Low/base/high model | Honest ranges | Cost estimates |
-| 10 | Waves | PLANNED | Dependency-aware sequencing | Safe phasing | Roadmap waves |
-| 11 | AI Architect | PLANNED | LangGraph + tools | Multi-step investigation | Recommendations |
-| 12 | Governance | PLANNED | RBAC, policy, HITL, audit | Accountability | Approvals |
-| 13 | Production API | PLANNED | Full REST surface | Integrations/UI | Structured API |
-| 14 | Evaluation | PLANNED | Golden metrics | Stop vibes-based claims | Measured quality |
-| 15 | Resilience | PLANNED | Adversarial failures | Fail safe | Hardening |
-| 16 | Observability | PLANNED | Agent/tool/token telemetry | Defend decisions | Deep ops insight |
-| 17 | Streamlit UI | PLANNED | Enterprise console | Explainability UX | Human-facing tool |
-| 18 | CI/CD | PLANNED | GitHub Actions | Regression control | Automated gates |
-| 19 | Azure | PLANNED | Cloud mapping (± deploy) | Cloud narrative | Azure path |
-| 20 | Packaging | PLANNED | Demo + interview kit | Tell the story | Portfolio polish |
+| 6 | RAG | **COMPLETED** | Chunk/embed/retrieve/cite | Ground policy answers | Evidence retrieval |
+| 7 | Modernization engine | **COMPLETED** | Scores + 6R candidates | Transparent strategy | Deterministic candidates |
+| 8 | Risk | **COMPLETED** | Multi-dimension risk | Comparable risk language | Risk records |
+| 9 | Cost | **COMPLETED** | Low/base/high model | Honest ranges | Cost estimates |
+| 10 | Waves | **COMPLETED** | Dependency-aware sequencing | Safe phasing | Roadmap waves |
+| 11 | AI Architect | **COMPLETED** | LangGraph + tools | Multi-step investigation | Recommendations |
+| 12 | Governance | **COMPLETED** | RBAC, policy, HITL, audit | Accountability | Approvals |
+| 13 | Production API | **COMPLETED** | Full REST surface | Integrations/UI | Structured API |
+| 14 | Evaluation | **COMPLETED** | Golden metrics | Stop vibes-based claims | Measured quality |
+| 15 | Resilience | **COMPLETED** | Adversarial failures | Fail safe | Hardening |
+| 16 | Observability | **COMPLETED** | Agent/tool/token telemetry | Defend decisions | Deep ops insight |
+| 17 | Streamlit UI | **COMPLETED** | Enterprise console | Explainability UX | Human-facing tool |
+| 18 | CI/CD | **COMPLETED** | GitHub Actions | Regression control | Automated gates |
+| 19 | Azure | **COMPLETED** | Cloud mapping (± deploy) | Cloud narrative | Azure path |
+| 20 | Packaging | **COMPLETED** | Demo + interview kit | Tell the story | Portfolio polish |
 
 Full detail: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) · `docs/stages/STAGE_XX.md`
 
@@ -723,7 +724,7 @@ Before real enterprise use (**FUTURE**), you would typically add:
 
 My architecture is a modular monolith on FastAPI with PostgreSQL as system of record. The design has five layers: data engineering, graph/deterministic intelligence, grounded AI, governance, and platform engineering.
 
-Stages 1–5 are complete: typed configuration, health and readiness probes, structured logging with request IDs, Docker packaging, enterprise schema, synthetic Acme portfolio, ingestion with data-quality reporting into Postgres, and NetworkX dependency graph analysis (hubs, cycles, bottlenecks). Next I’m implementing RAG with evidence IDs, modernization/risk/cost/wave engines, then one LangGraph agent that calls those tools and returns structured recommendations for human approval.
+Stages 1–20 are complete at portfolio MVP depth: engines, wave planner, stub agent with tools, policy/HITL, API, measured evaluation (29/29), resilience tests, telemetry, Streamlit console, CI, Azure architecture docs (not deployed), and interview packaging.
 
 I deliberately keep math and policy in code. The LLM explains and synthesizes with citations. I won’t claim accuracy or Azure savings until I measure them. The project is synthetic and decision-support only — and that honesty is part of the engineering story.”
 
@@ -790,4 +791,4 @@ Use sections 3–5 of [FINAL_INTERVIEW_GUIDE.md](FINAL_INTERVIEW_GUIDE.md) plus:
 
 ---
 
-*Last synced with repository state: Stages 1–3 COMPLETED · Stages 4–20 PLANNED · 34 tests passing · Acme data SIMULATED.*
+*Last synced with repository state: Stages 1–20 COMPLETED (Azure docs-only) · 146 tests passing · eval 29/29 · Acme data SIMULATED.*

@@ -1,6 +1,6 @@
 # Architecture — Enterprise AI Modernization Architect
 
-**Status honesty:** Architecture below describes the **target system**. Stages 1–5 are **IMPLEMENTED** (foundation, schema, synthetic Acme data, ingestion pipeline, NetworkX graph). Everything else is **PLANNED** unless marked otherwise.
+**Status honesty:** Architecture below describes the **target system**. Stages 1–20 are **IMPLEMENTED** at portfolio MVP depth. Stage 19 Azure is **documented, not deployed**.
 
 Related: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) · [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md) · [DATA_ARCHITECTURE.md](DATA_ARCHITECTURE.md)
 
@@ -68,13 +68,16 @@ Related: [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md) · [AI_ARCHITECTURE.md](AI_ARC
 | `app/models` | SQLAlchemy entities | **IMPLEMENTED** (Stage 2) |
 | `app/ingestion` | Pipeline | **IMPLEMENTED** (Stage 4) |
 | `app/graph` | NetworkX | **IMPLEMENTED** (Stage 5) |
-| `app/rag` | Chunk/embed/retrieve | PLANNED |
-| `app/analysis` / `risk` / `cost` / `migration` | Deterministic engines | PLANNED |
-| `app/agents` / `tools` | LangGraph agent + tools | PLANNED |
-| `app/auth` | RBAC | PLANNED |
-| `app/evaluation` | Golden evals | PLANNED |
-| Streamlit | Console | PLANNED |
-| GitHub Actions | CI | PLANNED (folder reserved) |
+| `app/rag` | Chunk/embed/retrieve | **IMPLEMENTED** (Stage 6) |
+| `app/analysis` | Modernization scoring / 6R | **IMPLEMENTED** (Stage 7) |
+| `app/risk` | Risk likelihood×impact | **IMPLEMENTED** (Stage 8) |
+| `app/cost` | ASSUMED low/base/high cost | **IMPLEMENTED** (Stage 9) |
+| `app/migration` | Wave planner | **IMPLEMENTED** (Stage 10) |
+| `app/agents` / `tools` | LangGraph-style agent + tools | **IMPLEMENTED** (Stage 11) |
+| `app/auth` | SIMULATED RBAC + policy | **IMPLEMENTED** (Stage 12) |
+| `app/evaluation` | Golden evals | **IMPLEMENTED** (Stage 14) |
+| Streamlit | Console | **IMPLEMENTED** (Stage 17, optional `[ui]`) |
+| GitHub Actions | CI | **IMPLEMENTED** (Stage 18) |
 
 ---
 
@@ -145,7 +148,7 @@ Full detail: [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md)
 
 ---
 
-## Future Azure architecture (PLANNED — Stage 19)
+## Azure architecture (DOCUMENTED — Stage 19, not deployed)
 
 ```
 Users → Streamlit / API clients

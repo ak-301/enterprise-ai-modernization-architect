@@ -1,6 +1,6 @@
 # AI Architecture — Enterprise AI Modernization Architect
 
-**Status:** Stage 1 has **configuration stubs only**. No LLM calls, no RAG, no agent code yet. Everything below is the **intended** design so later stages stay coherent.
+**Status:** Stage 6 RAG + Stage 11 agent (LangGraph-style state machine + stub synthesizer) are **IMPLEMENTED**. Live LLM providers remain optional via `AIMA_LLM_PROVIDER`; CI uses stub.
 
 ---
 
@@ -54,7 +54,7 @@ Long context helps reading documents, but it does not replace referential integr
 
 ---
 
-## RAG (Retrieval-Augmented Generation) — PLANNED Stage 6
+## RAG (Retrieval-Augmented Generation) — **IMPLEMENTED** Stage 6
 
 **Simple meaning:**  
 Before the model answers, we search our own documents for relevant pieces, then we ask the model to answer **using those pieces** and cite them.
@@ -63,13 +63,14 @@ Before the model answers, we search our own documents for relevant pieces, then 
 
 ```
 Documents → parse → chunk → metadata + evidence ID
-         → embedding → pgvector store
-         → retrieve top-k → attach to prompt → generate → validate citations
+         → embedding → Postgres store (JSONB vectors)
+         → retrieve top-k → cite / insufficient evidence
+         → (Stage 11) attach to agent prompt → generate → validate citations
 ```
 
-**Embedding:** a vector (list of numbers) representing meaning of text.  
-**pgvector:** PostgreSQL extension for storing vectors and finding nearest neighbors.  
-**Evidence ID:** stable ID like `DOC-MIG-008` so answers are auditable.
+**Embedding:** vector representing meaning (stub locally; OpenAI-compatible/Azure when configured).  
+**Storage:** embeddings on `document_chunks`; Compose uses a pgvector image for a future native index.  
+**Evidence ID:** stable ID like `DOC-MIG-008#1` so answers are auditable.
 
 ---
 
@@ -95,7 +96,7 @@ Classify request → Gather evidence → Analyze architecture/deps
 
 ---
 
-## Tool calling — PLANNED
+## Tool calling — **IMPLEMENTED** (Stage 11)
 
 Tools wrap engines, for example:
 
@@ -107,7 +108,7 @@ The agent **must not** silently overwrite inventory. It investigates and recomme
 
 ---
 
-## Structured outputs — PLANNED
+## Structured outputs — **IMPLEMENTED** (Stage 11)
 
 Model responses are parsed into **Pydantic models** (strategy enum, confidence, evidence IDs, risks, assumptions). Invalid JSON → retry/repair → fail safely. Never silently accept malformed AI output.
 

@@ -189,4 +189,4 @@ At real scale: snapshot graphs per analysis run, persist metrics tables, optiona
 - Goal: Graph + centrality + bottlenecks + cycles
 - Why: Migration order is topology
 - Key tech: NetworkX
-- Next: Stage 6 Knowledge Base & RAG
+- Next after Stage 6: Stage 7 Modernization Analysis Engine

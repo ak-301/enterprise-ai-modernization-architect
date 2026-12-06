@@ -2,7 +2,7 @@
 
 Speak this like a conversation. When a feature is not built yet, say **“in the design / next stages”** — never pretend.
 
-**Today’s truth:** Stages 1–5 are **implemented** (foundation, schema, synthetic Acme portfolio, ingestion + quality pipeline, NetworkX dependency graph). Stages 6–20 are **planned** unless later marked complete.
+**Today’s truth:** Stages 1–20 are **implemented** at portfolio MVP depth. Azure is **documented, not deployed**. Eval metrics are **measured** (29/29 in the last local run).
 
 Related practice bank: [INTERVIEW_PREP.md](INTERVIEW_PREP.md)
 
@@ -14,7 +14,7 @@ Related practice bank: [INTERVIEW_PREP.md](INTERVIEW_PREP.md)
 
 The core idea is: don’t ask a chatbot to invent a migration plan from messy files. First turn enterprise data into a validated inventory and dependency graph, run deterministic risk/cost/wave engines, retrieve policies with RAG and cite evidence, then use a controlled AI agent to recommend options for a human architect to approve.
 
-Right now Stages 1–5 are complete: FastAPI foundation, typed enterprise schema, synthetic Acme portfolio with intentional data-quality defects, a quality-gated ingestion pipeline into Postgres, and a NetworkX dependency graph that surfaces hubs, cycles, and migration bottlenecks. RAG and AI recommendation stages are next.”
+Right now Stages 1–20 are complete at portfolio MVP depth: engines, waves, stub agent with tools, policy/HITL, API, measured evaluation, Streamlit console, CI, and Azure architecture docs (not deployed).”
 
 ---
 
@@ -62,27 +62,27 @@ The interview point: the LLM is not the database. Shared typed models are.”
 
 ## 7. RAG
 
-“Unstructured policies and runbooks get chunked with evidence IDs like DOC-MIG-008, embedded, stored in pgvector, retrieved, and cited.
+“Stage 6 chunks unstructured policies and runbooks with evidence IDs like DOC-MIG-008#1, embeds them (stub locally), stores them in Postgres, retrieves top matches, and cites only real IDs.
 
-If we can’t retrieve support, we say insufficient evidence. That’s how we fight hallucination.”
+If we can’t retrieve support, we say Insufficient evidence. That’s how we fight hallucination.”
 
 ---
 
 ## 8. Modernization analysis
 
-“A deterministic engine will score age, tech lifecycle, complexity, deps, cloud readiness, debt, and more — transparent weights. It proposes 6R strategies: rehost, replatform, refactor, repurchase, retire, retain — plus replace when appropriate — with confidence, evidence, risks, alternatives.”
+“Stage 7 is a deterministic engine: age, tech lifecycle, complexity, dependency coupling, cloud-readiness gap, and debt — published weights. It proposes ordered 6R strategies plus replace when appropriate, with confidence and evidence ID hooks. The model does not invent the ranking.”
 
 ---
 
 ## 9. Risk engine
 
-“Risks across technical, operational, security, compliance, data, dependency, business, migration complexity. Likelihood times impact, with evidence and mitigations. Code computes the score so architects can challenge inputs.”
+“Stage 8 scores risks across technical, operational, security, compliance, data, dependency, business, and migration complexity. Likelihood times impact, with evidence IDs and mitigations. Code computes the score so architects can challenge inputs.”
 
 ---
 
 ## 10. Cost engine
 
-“I’ll be honest: this is an assumption-based estimator, not Azure billing. We’ll show low/base/high for compute, storage, DB, network, engineering, testing, migration, ops — with assumptions visible. Never fake ROI.”
+“Stage 9 is an assumption-based estimator, not Azure billing. It shows low/base/high for compute, storage, DB, network, engineering, testing, migration, ops — with published rates and strategy multipliers. Never fake ROI.”
 
 ---
 

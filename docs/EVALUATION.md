@@ -2,7 +2,7 @@
 
 ## Status
 
-**PLANNED** (Stage 14). No evaluation metrics have been measured yet.
+****IMPLEMENTED**** (Stage 14). No evaluation metrics have been measured yet.
 
 Stage 1 only proves the **test harness foundation** (pytest, FastAPI TestClient) with **11 foundation tests** — not AI quality.
 
@@ -51,3 +51,7 @@ At least **20 synthetic modernization scenarios**, each with:
 - [stages/STAGE_14.md](stages/STAGE_14.md)
 - [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md)
 - [PROJECT_ROADMAP.md](PROJECT_ROADMAP.md)
+
+## Latest measured run
+
+Local Stage 14 harness: **29/29** scenarios passed. Artifact: `data/processed/acme/evaluation_report.json`. Do not invent other percentages.

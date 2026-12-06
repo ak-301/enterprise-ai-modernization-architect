@@ -1,0 +1,24 @@
+# Stage 12 — modernization governance policy (SIMULATED auth; demo only).
+# Loaded by app.auth.policy. Roles are asserted via the X-Role header.
+version: 1
+
+roles:
+  - viewer
+  - analyst
+  - architect
+
+# Which roles may perform each action.
+permissions:
+  read: [viewer, analyst, architect]
+  recommend: [analyst, architect]
+  audit_read: [analyst, architect]
+  approve: [architect]
+  reject: [architect]
+
+recommendation:
+  # Status assigned to a freshly generated recommendation.
+  default_status: draft
+  # Applications at these criticality levels must be reviewed by an architect.
+  pending_approval_criticalities: [critical]
+  # Statuses from which an approve / reject decision is still allowed.
+  decidable_statuses: [draft, pending_approval]
